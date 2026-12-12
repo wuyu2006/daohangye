@@ -2045,8 +2045,254 @@
       }
     }
 
+    /* ===== Mobile rebuild (<=680px) ===== */
+    @media (max-width: 680px) {
+      .main {
+        padding: 6px 10px calc(88px + env(safe-area-inset-bottom));
+      }
+
+      .topbar {
+        min-height: 44px;
+        margin-bottom: 6px;
+      }
+
+      .breadcrumbs {
+        display: none;
+      }
+
+      .top-actions {
+        margin-left: auto;
+      }
+
+      .top-bar-brand,
+      .topbar::before {
+        content: "WUYU NAV";
+        color: #7c8aa0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .16em;
+      }
+
+      .app-shell::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        height: calc(76px + env(safe-area-inset-bottom));
+        background: linear-gradient(180deg, rgba(5,9,20,0) 0%, rgba(5,9,20,.82) 48%, #050914 100%);
+        pointer-events: none;
+      }
+
+      .result-count {
+        display: inline-flex;
+      }
+
+      .top-actions .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+
+      .hero {
+        min-height: 0;
+        margin-top: 0;
+        padding: 14px 14px 15px;
+        border-radius: 18px;
+      }
+
+      .hero::after {
+        display: none;
+      }
+
+      .eyebrow {
+        display: none;
+      }
+
+      .hero h1 {
+        margin-top: 0;
+        font-size: 21px;
+        line-height: 1.3;
+        letter-spacing: -.02em;
+      }
+
+      .hero p {
+        margin-top: 5px;
+        font-size: 11.5px;
+        line-height: 1.55;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .search-wrap {
+        max-width: none;
+        margin-top: 10px;
+      }
+
+      .search-icon {
+        left: 12px;
+        width: 17px;
+        height: 17px;
+      }
+
+      .search-input {
+        height: 44px;
+        padding-left: 39px;
+        font-size: 13px;
+        border-radius: 13px;
+      }
+
+      .search-shortcut {
+        display: none;
+      }
+
+      .content-section {
+        margin-top: 16px;
+      }
+
+      .section-head {
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .section-title h2 {
+        font-size: 16px;
+        letter-spacing: -.01em;
+      }
+
+      .section-title p {
+        display: none;
+      }
+
+      .result-count {
+        padding: 4px 9px;
+        font-size: 10px;
+      }
+
+      .nav-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .nav-card {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) 18px;
+        grid-template-areas: "icon body arrow";
+        align-items: center;
+        column-gap: 11px;
+        min-height: 0;
+        padding: 9px 12px;
+        border-radius: 14px;
+        background: var(--card);
+      }
+
+      .nav-card::after {
+        display: none;
+      }
+
+      .nav-card:hover,
+      .nav-card:focus-visible {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .card-top {
+        display: contents;
+      }
+
+      .card-icon {
+        grid-area: icon;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+      }
+
+      .card-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .nav-card:hover .card-icon {
+        transform: none;
+      }
+
+      .card-badge {
+        display: none;
+      }
+
+      .card-body {
+        grid-area: body;
+        margin-top: 0;
+        min-width: 0;
+      }
+
+      .card-title-row {
+        gap: 6px;
+      }
+
+      .card-title {
+        font-size: 13.5px;
+        letter-spacing: 0;
+      }
+
+      .new-dot {
+        height: 15px;
+        padding: 0 5px;
+        font-size: 8px;
+      }
+
+      .card-desc {
+        min-height: 0;
+        margin-top: 2px;
+        font-size: 11px;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-footer {
+        grid-area: arrow;
+        margin: 0;
+        padding: 0;
+      }
+
+      .card-url {
+        display: none;
+      }
+
+      .external-icon {
+        width: 17px;
+        height: 17px;
+        border: 0;
+      }
+
+      .bottom-nav {
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        width: calc(100% - 20px);
+        padding: 5px;
+        border-radius: 16px;
+      }
+
+      .bottom-nav button {
+        min-height: 44px;
+        gap: 2px;
+        font-size: 9.5px;
+        border-radius: 12px;
+      }
+
+      .bottom-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
   </style>
-<link rel="stylesheet" href="/Static/css/Global.css"/><link rel="stylesheet" href="/Web/css/Global.css"/><link rel="stylesheet" href="/Web/css/SoruxGPT.css"/><style id="wuyu-palette-lock">
+<style id="wuyu-palette-lock">
     html { background-color: #050914 !important; }
     body {
       background-color: #050914 !important;
@@ -2057,7 +2303,7 @@
         linear-gradient(145deg, #040711 0%, #07101d 50%, #050914 100%) !important;
       color: var(--text) !important;
     }
-  </style><link rel="stylesheet" href="/Static/css/Global.css"/><link rel="stylesheet" href="/Web/css/Global.css"/><link rel="stylesheet" href="/Web/css/SoruxGPT.css"/></head>
+  </style></head>
 <body class="intro-active">
 
   <div class="site-intro" id="site-intro" aria-hidden="true">
@@ -2163,7 +2409,7 @@
         <div class="hero-content">
           <div class="eyebrow">Curated Digital Workspace</div>
           <h1 id="hero-title"><span>发现趁手工具</span><br>让每次访问更高效</h1>
-          <p>一个简洁、流畅且持续更新的个人数字入口 无需繁琐寻找 直接通过清晰分类和搜索快速抵达目标</p>
+          <p>简洁流畅的个人数字入口 分类清晰 搜索直达</p>
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -2511,54 +2757,6 @@
       // 数据驱动配置：后续新增项目时，只需继续追加对象，无需改动页面结构。
       const NAV_ITEMS = [
         {
-          id: 'lh-touxiang',
-          category: 'tools',
-          title: '乐魂头像制作器',
-          description: '上传图片裁成 1:1，叠上乐魂贴纸，一键导出 1024×1024 头像，纯本地处理',
-          url: 'https://wuyu2006.github.io/lh-touxiang/',
-          icon: 'avatar',
-          accent: '#5cbf43',
-          badge: '头像',
-          isNew: true,
-          keywords: ['头像', '乐魂', 'avatar', '制作器', '裁剪', 'PNG', '像素', '我的世界', 'minecraft', '贴纸', '图片']
-        },
-        {
-          id: 'kemuyi-exam',
-          category: 'tools',
-          title: '科目一模拟考试',
-          description: '科目一理论考试模拟，5818 道真题题库，按地区自动匹配考卷',
-          url: 'https://wuyu2006.github.io/kemuyi-exam/',
-          icon: 'car',
-          accent: '#4f9df7',
-          badge: '驾考',
-          isNew: true,
-          keywords: ['科目一', '驾考', '驾照', '驾驶证', '考试', '题库', '模拟', '刷题', '科目']
-        },
-        {
-          id: 'cvs-to-xlsx',
-          category: 'tools',
-          title: 'CVS转Xlsx转换器',
-          description: '将 CVS 格式文件快速转换为 Xlsx 表格，方便数据处理与查看',
-          url: 'https://wuyu2006.github.io/CVS-to-EXCEL/',
-          icon: 'sheet',
-          accent: '#55dda0',
-          badge: 'Converter',
-          isNew: true,
-          keywords: ['cvs', 'xlsx', 'excel', '转换', '表格', '文件', 'csv']
-        },
-        {
-          id: 'weida-go',
-          category: 'tools',
-          title: '围达围棋网（仿制版）',
-          description: '仿制版围达围棋网，休闲娱乐对弈，随时来一局围棋挑战',
-          url: 'https://wuyu2006.github.io/weidawq/',
-          icon: 'go',
-          accent: '#ffcf6b',
-          badge: 'Game',
-          isNew: true,
-          keywords: ['围棋', 'weida', '围达', '游戏', '棋类', '对弈', '娱乐']
-        },
-        {
           id: '3d-model',
           category: 'tools',
           title: '3D 模型制作',
@@ -2570,15 +2768,26 @@
           keywords: ['3d', '模型', '建模', '制作', '三维']
         },
         {
-          id: 'id-location',
+          id: 'ai-mofang',
+          category: 'games',
+          title: 'AI魔方',
+          description: '接入AI大模型，通过魔方测试AI大模型的智能性与计算能力',
+          url: 'https://wuyu2006.github.io/AIchat-MOFANG/',
+          icon: 'mofang',
+          accent: '#c083ff',
+          badge: 'AI Test',
+          keywords: ['AI', '魔方', '大模型', '测试', '智能', '计算', 'mofang', '人工智能']
+        },
+        {
+          id: 'cvs-to-xlsx',
           category: 'tools',
-          title: '身份证属地查询',
-          description: '通过身份证号码前六位信息，便捷查询对应地区',
-          url: 'https://wuyu2006.github.io/shenfenzhengchaxun/',
-          icon: 'id',
-          accent: '#49d8ff',
-          badge: 'Lookup',
-          keywords: ['身份证', '属地', '查询', '地区', '号码']
+          title: 'CVS转Xlsx转换器',
+          description: '将 CVS 格式文件快速转换为 Xlsx 表格，方便数据处理与查看',
+          url: 'https://wuyu2006.github.io/CVS-to-EXCEL/',
+          icon: 'sheet',
+          accent: '#55dda0',
+          badge: 'Converter',
+          keywords: ['cvs', 'xlsx', 'excel', '转换', '表格', '文件', 'csv']
         },
         {
           id: 'qr-reader',
@@ -2592,26 +2801,26 @@
           keywords: ['二维码', 'qr', '解析', '识别']
         },
         {
-          id: 'panorama-viewer',
-          category: 'tools',
-          title: '全景照片浏览器',
-          description: '以沉浸式视角浏览全景照片，获得更自然的空间体验',
-          url: 'https://wuyu2006.github.io/new-/',
-          icon: 'panorama',
-          accent: '#55dda0',
-          badge: 'Viewer',
-          keywords: ['全景', '照片', '图片', '浏览器', 'viewer']
+          id: 'gambit-chess',
+          category: 'games',
+          title: 'GAMBIT 国际象棋',
+          description: '神经网络国际象棋引擎，随时与 AI 对弈练棋',
+          url: 'https://wuyu2006.github.io/chess/',
+          icon: 'chess',
+          accent: '#e0b64a',
+          badge: 'Chess',
+          keywords: ['国际象棋', '国象', 'chess', '对弈', 'AI', '下棋', 'gambit']
         },
         {
-          id: 'image-crypto',
+          id: 'chess-eval',
           category: 'tools',
-          title: '图片加解密器',
-          description: '对图片进行加密与解密处理，为隐私内容增加保护',
-          url: 'https://wuyu2006.github.io/mywebs/',
-          icon: 'lock',
-          accent: '#5e9cff',
-          badge: 'Security',
-          keywords: ['图片', '加密', '解密', '安全', '隐私']
+          title: '国象攻击格分析器',
+          description: '分析棋盘各格攻击覆盖，辅助开局与战术复盘',
+          url: 'https://wuyu2006.github.io/Evalchess/',
+          icon: 'target',
+          accent: '#7c8cff',
+          badge: 'Analyzer',
+          keywords: ['国际象棋', '国象', '攻击格', '分析', '开局', '战术', 'chess']
         },
         {
           id: 'html-lab',
@@ -2625,50 +2834,15 @@
           keywords: ['html', '代码', '编写', '测试', '预览', '开发']
         },
         {
-          id: 'constellation',
+          id: 'kemuyi-exam',
           category: 'tools',
-          title: '星座查询',
-          description: '查询星座相关信息，轻松探索星象与性格趣味内容',
-          url: 'https://wuyu2006.github.io/xingzuo/',
-          icon: 'stars',
-          accent: '#45b7ff',
-          badge: 'Explore',
-          keywords: ['星座', '查询', '星象', '运势']
-        },
-        {
-          id: 'gpu-test',
-          category: 'tools',
-          title: '显卡压力测试',
-          description: '运行图形压力场景，直观观察设备的图形处理表现',
-          url: 'https://wuyu2006.github.io/GPUceshi/',
-          icon: 'gpu',
-          accent: '#ff7488',
-          badge: 'Benchmark',
-          keywords: ['显卡', 'gpu', '压力', '测试', '性能']
-        },
-        {
-          id: 'cinema',
-          category: 'tools',
-          title: '私人巨幕影院',
-          description: '沉浸式巨幕观影体验，在线打造私人 IMAX 影院',
-          url: 'https://wuyu2006.github.io/Cinema/',
-          icon: 'film',
-          accent: '#ff6b8a',
-          badge: 'Cinema',
-          isNew: true,
-          keywords: ['影院', '电影', '巨幕', 'imax', '观影', 'cinema', '影视']
-        },
-        {
-          id: 'chess-eval',
-          category: 'tools',
-          title: '国象攻击格分析器',
-          description: '分析棋盘各格攻击覆盖，辅助开局与战术复盘',
-          url: 'https://wuyu2006.github.io/Evalchess/',
-          icon: 'target',
-          accent: '#7c8cff',
-          badge: 'Analyzer',
-          isNew: true,
-          keywords: ['国际象棋', '国象', '攻击格', '分析', '开局', '战术', 'chess']
+          title: '科目一模拟考试',
+          description: '科目一理论考试模拟，5818 道真题题库，按地区自动匹配考卷',
+          url: 'https://wuyu2006.github.io/kemuyi-exam/',
+          icon: 'car',
+          accent: '#4f9df7',
+          badge: '驾考',
+          keywords: ['科目一', '驾考', '驾照', '驾驶证', '考试', '题库', '模拟', '刷题', '科目']
         },
         {
           id: 'fly-game',
@@ -2682,29 +2856,95 @@
           keywords: ['游戏', '打飞机', '飞机', '射击', 'flygame']
         },
         {
-          id: 'ai-mofang',
-          category: 'games',
-          title: 'AI魔方',
-          description: '接入AI大模型，通过魔方测试AI大模型的智能性与计算能力',
-          url: 'https://wuyu2006.github.io/AIchat-MOFANG/',
-          icon: 'mofang',
-          accent: '#c083ff',
-          badge: 'AI Test',
+          id: 'lh-touxiang',
+          category: 'tools',
+          title: '乐魂头像制作器',
+          description: '上传图片裁成 1:1，叠上乐魂贴纸，一键导出 1024×1024 头像，纯本地处理',
+          url: 'https://wuyu2006.github.io/lh-touxiang/',
+          icon: 'avatar',
+          accent: '#5cbf43',
+          badge: '头像',
           isNew: true,
-          keywords: ['AI', '魔方', '大模型', '测试', '智能', '计算', 'mofang', '人工智能']
+          keywords: ['头像', '乐魂', 'avatar', '制作器', '裁剪', 'PNG', '像素', '我的世界', 'minecraft', '贴纸', '图片']
         },
         {
-          id: 'gambit-chess',
-          category: 'games',
-          title: 'GAMBIT 国际象棋',
-          description: '神经网络国际象棋引擎，随时与 AI 对弈练棋',
-          url: 'https://wuyu2006.github.io/chess/',
-          icon: 'chess',
-          accent: '#e0b64a',
-          badge: 'Chess',
-          isNew: true,
-          keywords: ['国际象棋', '国象', 'chess', '对弈', 'AI', '下棋', 'gambit']
+          id: 'panorama-viewer',
+          category: 'tools',
+          title: '全景照片浏览器',
+          description: '以沉浸式视角浏览全景照片，获得更自然的空间体验',
+          url: 'https://wuyu2006.github.io/new-/',
+          icon: 'panorama',
+          accent: '#55dda0',
+          badge: 'Viewer',
+          keywords: ['全景', '照片', '图片', '浏览器', 'viewer']
+        },
+        {
+          id: 'id-location',
+          category: 'tools',
+          title: '身份证属地查询',
+          description: '通过身份证号码前六位信息，便捷查询对应地区',
+          url: 'https://wuyu2006.github.io/shenfenzhengchaxun/',
+          icon: 'id',
+          accent: '#49d8ff',
+          badge: 'Lookup',
+          keywords: ['身份证', '属地', '查询', '地区', '号码']
+        },
+        {
+          id: 'cinema',
+          category: 'tools',
+          title: '私人巨幕影院',
+          description: '沉浸式巨幕观影体验，在线打造私人 IMAX 影院',
+          url: 'https://wuyu2006.github.io/Cinema/',
+          icon: 'film',
+          accent: '#ff6b8a',
+          badge: 'Cinema',
+          keywords: ['影院', '电影', '巨幕', 'imax', '观影', 'cinema', '影视']
+        },
+        {
+          id: 'image-crypto',
+          category: 'tools',
+          title: '图片加解密器',
+          description: '对图片进行加密与解密处理，为隐私内容增加保护',
+          url: 'https://wuyu2006.github.io/mywebs/',
+          icon: 'lock',
+          accent: '#5e9cff',
+          badge: 'Security',
+          keywords: ['图片', '加密', '解密', '安全', '隐私']
+        },
+        {
+          id: 'weida-go',
+          category: 'tools',
+          title: '围达围棋网（仿制版）',
+          description: '仿制版围达围棋网，休闲娱乐对弈，随时来一局围棋挑战',
+          url: 'https://wuyu2006.github.io/weidawq/',
+          icon: 'go',
+          accent: '#ffcf6b',
+          badge: 'Game',
+          keywords: ['围棋', 'weida', '围达', '游戏', '棋类', '对弈', '娱乐']
+        },
+        {
+          id: 'gpu-test',
+          category: 'tools',
+          title: '显卡压力测试',
+          description: '运行图形压力场景，直观观察设备的图形处理表现',
+          url: 'https://wuyu2006.github.io/GPUceshi/',
+          icon: 'gpu',
+          accent: '#ff7488',
+          badge: 'Benchmark',
+          keywords: ['显卡', 'gpu', '压力', '测试', '性能']
+        },
+        {
+          id: 'constellation',
+          category: 'tools',
+          title: '星座查询',
+          description: '查询星座相关信息，轻松探索星象与性格趣味内容',
+          url: 'https://wuyu2006.github.io/xingzuo/',
+          icon: 'stars',
+          accent: '#45b7ff',
+          badge: 'Explore',
+          keywords: ['星座', '查询', '星象', '运势']
         }
+
       ];
 
       // 可选扩展入口：其他脚本可调用 window.WuyuNav.register(...) 动态注册项目。
