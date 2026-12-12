@@ -2475,7 +2475,7 @@
         <p>按 <strong>Ctrl / ⌘ + K</strong> 可立即聚焦搜索框；按 <strong>Esc</strong> 可清空搜索或关闭弹窗</p>
         <p>如遇到无法打开、功能异常等问题 可联系网站管理员</p>
         <div class="contact-box">
-          <code id="dev-email" style="cursor:pointer;" onclick="document.getElementById('copy-email').click();"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dc8b85ebece9ebeeefecef9c93a9a8b0b3b3b7f2bfb3b1">[email&#160;protected]</a></code>
+          <code id="dev-email" style="cursor:pointer;" onclick="document.getElementById('copy-email').click();">WY70572303@Outlook.com</code>
           <button class="copy-btn" id="copy-email" type="button">复制邮箱</button>
         </div>
       </div>
@@ -2488,7 +2488,7 @@
         <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
       <h3 id="announcement-title">站点公告</h3>
-      <p class="modal-subtitle">公告内容如下 如有问题可联系管理员<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="26717f111116131114151615666953524a49494d0845494b">[email&#160;protected]</a></p>
+      <p class="modal-subtitle">公告内容如下 如有问题可联系管理员<a href="mailto:WY70572303@Outlook.com">WY70572303@Outlook.com</a></p>
       <div class="modal-content announcement-list" id="announcement-content" aria-live="polite">
         <div class="announcement-item">正在载入公告…</div>
       </div>
@@ -2497,7 +2497,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     (() => {
       'use strict';
 
@@ -2757,6 +2757,18 @@
       // 数据驱动配置：后续新增项目时，只需继续追加对象，无需改动页面结构。
       const NAV_ITEMS = [
         {
+          id: 'lh-touxiang',
+          category: 'tools',
+          title: '乐魂头像制作器',
+          description: '上传图片裁成 1:1，叠上乐魂贴纸，一键导出 1024×1024 头像，纯本地处理',
+          url: 'https://wuyu2006.github.io/lh-touxiang/',
+          icon: 'avatar',
+          accent: '#5cbf43',
+          badge: '头像',
+          isNew: true,
+          keywords: ['头像', '乐魂', 'avatar', '制作器', '裁剪', 'PNG', '像素', '我的世界', 'minecraft', '贴纸', '图片']
+        },
+        {
           id: '3d-model',
           category: 'tools',
           title: '3D 模型制作',
@@ -2854,18 +2866,6 @@
           accent: '#ff9a62',
           badge: 'Arcade',
           keywords: ['游戏', '打飞机', '飞机', '射击', 'flygame']
-        },
-        {
-          id: 'lh-touxiang',
-          category: 'tools',
-          title: '乐魂头像制作器',
-          description: '上传图片裁成 1:1，叠上乐魂贴纸，一键导出 1024×1024 头像，纯本地处理',
-          url: 'https://wuyu2006.github.io/lh-touxiang/',
-          icon: 'avatar',
-          accent: '#5cbf43',
-          badge: '头像',
-          isNew: true,
-          keywords: ['头像', '乐魂', 'avatar', '制作器', '裁剪', 'PNG', '像素', '我的世界', 'minecraft', '贴纸', '图片']
         },
         {
           id: 'panorama-viewer',
@@ -3111,6 +3111,8 @@
 
       function renderItems() {
         const items = getFilteredItems();
+        // NEW 条目优先置顶，其余保持字母序
+        items.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
         const meta = viewMeta[state.view];
 
         elements.grid.replaceChildren(...items.map(createCard));
