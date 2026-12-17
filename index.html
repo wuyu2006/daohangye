@@ -2303,7 +2303,47 @@
         linear-gradient(145deg, #040711 0%, #07101d 50%, #050914 100%) !important;
       color: var(--text) !important;
     }
-  </style></head>
+  </style>  <style id="wuyu-secret">
+    .secret-form { display: grid; gap: 10px; margin-top: 20px; }
+    .secret-input {
+      width: 100%; height: 46px; padding: 0 14px;
+      border: 1px solid var(--line-strong); border-radius: 13px;
+      background: rgba(255,255,255,.04); color: var(--text);
+      font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .secret-input::placeholder { color: #6f7d91; }
+    .secret-input:focus { border-color: rgba(139,124,255,.7); box-shadow: 0 0 0 3px rgba(139,124,255,.16); }
+    .secret-error { min-height: 18px; color: #ff8a9b; font-size: 12px; line-height: 1.5; }
+    .secret-submit {
+      height: 44px; border: 0; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101f; font-weight: 700; font-size: 14px; letter-spacing: .02em; cursor: pointer;
+    }
+    .secret-submit:hover { filter: brightness(1.07); }
+    .secret-toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-top: 18px; padding: 15px 16px;
+      border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.035);
+    }
+    .secret-toggle-text strong { display: block; color: var(--text); font-size: 14px; }
+    .secret-toggle-text span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .switch { position: relative; flex: 0 0 auto; width: 52px; height: 30px; display: inline-block; }
+    .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+    .switch-track {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: rgba(255,255,255,.12); border: 1px solid var(--line-strong);
+      transition: background .22s, border-color .22s;
+    }
+    .switch-track::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 50%; background: #dfe6f2; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+      transition: transform .22s var(--ease);
+    }
+    .switch input:checked + .switch-track { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
+    .switch input:checked + .switch-track::after { transform: translateX(22px); background: #fff; }
+    .switch input:focus-visible + .switch-track { box-shadow: 0 0 0 3px rgba(139,124,255,.3); }
+  </style>
+</head>
 <body class="intro-active">
 
   <div class="site-intro" id="site-intro" aria-hidden="true">
@@ -2491,6 +2531,37 @@
       <p class="modal-subtitle">公告内容如下 如有问题可联系管理员<a href="mailto:WY70572303@Outlook.com">WY70572303@Outlook.com</a></p>
       <div class="modal-content announcement-list" id="announcement-content" aria-live="polite">
         <div class="announcement-item">正在载入公告…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="secret-modal" role="dialog" aria-modal="true" aria-labelledby="secret-title">
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="关闭隐藏入口窗口" data-modal-close>
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="secret-gate">
+        <h3 id="secret-title">请输入访问密码</h3>
+        <p class="modal-subtitle">这里是只对少数人开放的区域 输入正确密码即可继续</p>
+        <form class="secret-form" id="secret-form" autocomplete="off">
+          <input class="secret-input" id="secret-input" type="password" placeholder="访问密码" aria-label="访问密码" autocomplete="off">
+          <p class="secret-error" id="secret-error" role="alert"></p>
+          <button class="secret-submit" type="submit">进入</button>
+        </form>
+      </div>
+      <div id="secret-panel" hidden>
+        <h3>隐藏内容</h3>
+        <p class="modal-subtitle">打开开关后 隐藏的入口会出现在导航里 关闭开关或刷新页面后就会消失</p>
+        <div class="secret-toggle-row">
+          <div class="secret-toggle-text">
+            <strong>显示隐藏内容</strong>
+            <span>打开后小游戏分类会多出这个入口</span>
+          </div>
+          <label class="switch" aria-label="显示隐藏内容">
+            <input type="checkbox" id="secret-toggle">
+            <span class="switch-track"></span>
+          </label>
+        </div>
       </div>
     </div>
   </div>
@@ -2943,6 +3014,18 @@
           accent: '#45b7ff',
           badge: 'Explore',
           keywords: ['星座', '查询', '星象', '运势']
+        },
+        {
+          id: 'tickle-escape',
+          category: 'games',
+          title: '逃离挠痒痒椅工厂',
+          description: '笑能工业的末班电梯 潜入极光冷库 在被挠痒痒之前逃出去',
+          url: 'https://wuyu2006.github.io/tickle-escape/',
+          icon: 'game',
+          accent: '#ff6b9d',
+          badge: 'GIGGLE WORKS',
+          hidden: true,
+          keywords: ['逃离', '挠痒痒', '椅子', '工厂', '电梯', 'tickle', 'escape', '雪团海豹王', '霓虹返厂']
         }
 
       ];
@@ -2972,7 +3055,8 @@
 
       const state = {
         view: 'tools',
-        query: ''
+        query: '',
+        secretVisible: false
       };
 
       const elements = {
@@ -3004,7 +3088,7 @@
       let lastFocusedElement = null;
 
       function getAllItems() {
-        return [...NAV_ITEMS, ...extensionItems];
+        return [...NAV_ITEMS, ...extensionItems].filter((item) => !item.hidden || state.secretVisible);
       }
 
       function normalizeText(value) {
@@ -3162,6 +3246,7 @@
         document.body.style.overflow = 'hidden';
         modal.querySelector('[data-modal-close]')?.focus();
         if (id === 'announcement-modal') loadAnnouncements();
+        if (id === 'secret-modal') resetSecretModal();
       }
 
       function closeModal(modal) {
@@ -3253,6 +3338,80 @@
             elements.search.blur();
           }
         }
+      });
+
+      // ---------- 隐藏入口（密码校验 + 显示开关） ----------
+      const SECRET_SALT = 'wuyu-nav::';
+      const SECRET_HASH = '973f9fe4c5507d49faeee248c5228338df35a5a7dcc9680f99f0147a496cec7a';
+      const secretGate = document.getElementById('secret-gate');
+      const secretPanel = document.getElementById('secret-panel');
+      const secretForm = document.getElementById('secret-form');
+      const secretInput = document.getElementById('secret-input');
+      const secretError = document.getElementById('secret-error');
+      const secretToggle = document.getElementById('secret-toggle');
+
+      async function hashSecret(text) {
+        const data = new TextEncoder().encode(SECRET_SALT + text);
+        const digest = await crypto.subtle.digest('SHA-256', data);
+        return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function resetSecretModal() {
+        secretGate.hidden = false;
+        secretPanel.hidden = true;
+        secretForm.reset();
+        secretError.textContent = '';
+        secretToggle.checked = Boolean(state.secretVisible);
+        window.setTimeout(() => secretInput.focus(), 60);
+      }
+
+      function openSecretPanel() {
+        secretGate.hidden = true;
+        secretPanel.hidden = false;
+        secretToggle.checked = Boolean(state.secretVisible);
+        secretToggle.focus();
+      }
+
+      secretForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const value = secretInput.value;
+        if (!value) { secretError.textContent = '请输入密码'; return; }
+        try {
+          const ok = (await hashSecret(value)) === SECRET_HASH;
+          if (ok) {
+            secretError.textContent = '';
+            openSecretPanel();
+          } else {
+            secretError.textContent = '密码不正确';
+            secretInput.select();
+          }
+        } catch (_) {
+          secretError.textContent = '校验失败 请刷新页面后重试';
+        }
+      });
+
+      secretInput.addEventListener('input', () => { secretError.textContent = ''; });
+
+      secretToggle.addEventListener('change', () => {
+        state.secretVisible = secretToggle.checked;
+        updateCounts();
+        renderItems();
+        showToast(state.secretVisible ? '隐藏内容已显示' : '隐藏内容已隐藏');
+      });
+
+      // 隐藏触发：快速点击页脚右侧状态文字 5 次
+      const secretTrigger = document.querySelector('.footer-right');
+      let secretClicks = 0;
+      let secretClickTimer = 0;
+      secretTrigger?.addEventListener('click', () => {
+        secretClicks += 1;
+        window.clearTimeout(secretClickTimer);
+        if (secretClicks >= 5) {
+          secretClicks = 0;
+          openModal('secret-modal');
+          return;
+        }
+        secretClickTimer = window.setTimeout(() => { secretClicks = 0; }, 1800);
       });
 
       document.getElementById('copy-email').addEventListener('click', async () => {
