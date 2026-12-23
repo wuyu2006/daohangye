@@ -913,6 +913,44 @@
       color: #9aa7b9;
     }
 
+    .footer-copy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .footer-hometown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px 4px 9px;
+      border: 1px solid rgba(139,124,255,.32);
+      border-radius: 999px;
+      background: rgba(139,124,255,.1);
+      color: #cfc9ff;
+      font-size: 12px;
+      line-height: 1.5;
+      text-decoration: none;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+
+    .footer-hometown:hover {
+      color: #fff;
+      background: rgba(139,124,255,.22);
+      border-color: rgba(139,124,255,.6);
+    }
+
+    .footer-hometown svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .footer-right {
       display: flex;
       align-items: center;
@@ -2482,7 +2520,13 @@
       </section>
 
       <footer class="site-footer">
-        <div><span class="footer-brand">© 2026 勿语 LABY</span> · Crafted for a better web experience.</div>
+        <div class="footer-copy">
+          <span><span class="footer-brand">© 2026 勿语 LABY</span> · Crafted for a better web experience.</span>
+          <a class="footer-hometown" href="https://wuyu2006.github.io/guxiang/" target="_blank" rel="noopener noreferrer" aria-label="作者的家乡 · 故乡漫游，在新窗口打开">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg>
+            作者的家乡 · 故乡漫游
+          </a>
+        </div>
         <div class="footer-right"><span class="status-dot"></span><span>All systems operational</span></div>
       </footer>
     </main>
